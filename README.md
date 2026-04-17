@@ -10,10 +10,10 @@ Both parts were built end-to-end by one person working with Claude as the pair. 
 
 A proposal for Brand24 on how to capture, remember, and retrieve decisions so the same questions stop resurfacing. Built on top of a live framework (nSENS → the-template → RAZEM) with 300+ decisions already logged in production use.
 
-- **[decision-process/one-pager.md](decision-process/one-pager.md)** — the full proposal. Problem, three-layer architecture (capture / memory / retrieval), decision card fields, AI persona layer, 30-day pilot plan, success metrics.
-- **[decision-process/presentation.html](decision-process/presentation.html)** — a web-readable presentation version of the same material.
+- **Presentation (primary):** https://maciejjankowski.com/razem/brand24-knowledge-management.html — slide form, readable in 5 minutes.
+- **[decision-process/one-pager.md](decision-process/one-pager.md)** — full written proposal (backup, deeper detail). Problem, three-layer architecture (capture / memory / retrieval), decision card fields, AI persona layer, 30-day pilot plan, success metrics.
 
-Read the one-pager first. The presentation is the same content in slide form for easier skimming.
+Start with the presentation. Open the one-pager if you want the long-form.
 
 ---
 
