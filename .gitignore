@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.env.*
+*.log
+video-pipeline/frames/
+video-pipeline/music/

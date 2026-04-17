@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Management in the Age of AI | Brand24</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/night.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --gold: #f5c518;
+            --gold-dim: #c49a0f;
+            --blue: #4a9eff;
+            --blue-dim: #2a6496;
+            --red: #e74c3c;
+            --green: #27ae60;
+            --text: #e8e8e8;
+            --text-dim: #a0a0a0;
+            --bg-dark: #080810;
+            --bg-mid: #0f0f1e;
+            --bg-card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1);
+        }
+
+        .reveal { font-family: 'Inter', sans-serif; font-size: 28px; color: var(--text); }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 { text-transform: none; font-weight: 600; letter-spacing: -0.02em; }
+        .reveal h1 { font-size: 2.2em; }
+        .reveal h2 { font-size: 1.5em; }
+        .reveal h3 { font-size: 1.1em; color: var(--gold); }
+        .reveal .slides section { text-align: left; }
+        .reveal .slides section.center-content { text-align: center; }
+
+        .gold { color: var(--gold); font-weight: 600; }
+        .blue { color: var(--blue); }
+        .red { color: var(--red); }
+        .green { color: var(--green); }
+        .dim { color: var(--text-dim); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+        .large { font-size: 1.3em; }
+        .xl { font-size: 1.8em; font-weight: 700; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+        .card-accent { border-top: 3px solid var(--gold); }
+        .card-blue { border-top: 3px solid var(--blue); }
+        .card-red { border-top: 3px solid var(--red); }
+
+        .story-box {
+            background: rgba(245, 197, 24, 0.08);
+            border-left: 4px solid var(--gold);
+            padding: 18px 22px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9em;
+        }
+
+        .compare-table { width: 100%; border-collapse: collapse; font-size: 0.75em; margin-top: 12px; }
+        .compare-table th { padding: 10px 14px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); }
+        .compare-table th.bad { color: var(--red); }
+        .compare-table th.good { color: var(--green); }
+        .compare-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .compare-table tr:last-child td { border-bottom: none; }
+
+        .section-label {
+            font-size: 0.55em;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7em;
+            font-weight: 700;
+            margin: 2px;
+        }
+        .tag-green { background: rgba(39,174,96,0.2); color: #27ae60; border: 1px solid rgba(39,174,96,0.4); }
+        .tag-blue  { background: rgba(74,158,255,0.2); color: #4a9eff; border: 1px solid rgba(74,158,255,0.4); }
+        .tag-gold  { background: rgba(245,197,24,0.2); color: #f5c518; border: 1px solid rgba(245,197,24,0.4); }
+        .tag-red   { background: rgba(231,76,60,0.2); color: #e74c3c; border: 1px solid rgba(231,76,60,0.4); }
+        .tag-dim   { background: rgba(255,255,255,0.05); color: #888; border: 1px solid rgba(255,255,255,0.1); }
+
+        .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+        .reveal ul { list-style: none; padding: 0; font-size: 0.9em; }
+        .reveal ul li::before { content: "-"; color: var(--gold); margin-right: 10px; }
+        .reveal ul li { margin: 8px 0; }
+
+        .reveal blockquote {
+            background: rgba(255,255,255,0.04);
+            border-left: 3px solid var(--gold-dim);
+            padding: 14px 18px;
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 0.85em;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .reveal .progress { background: rgba(245,197,24,0.15); }
+        .reveal .progress span { background: var(--gold); }
+        .reveal .slide-number { font-family: 'JetBrains Mono', monospace; font-size: 0.6em; opacity: 0.4; }
+
+        .ascii-art {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65em;
+            line-height: 1.4;
+            color: var(--text-dim);
+            white-space: pre;
+        }
+
+        .kv-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 6px 0; font-size: 0.78em; border-bottom: 1px solid var(--border); }
+        .kv-row:last-child { border-bottom: none; }
+        .kv-key { color: var(--gold); font-weight: 600; }
+        .kv-val { color: var(--text); }
+
+        .matrix-2x2 { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; font-size: 0.78em; }
+        .matrix-2x2 .hdr { padding: 10px; text-align: center; font-weight: 600; color: var(--gold); }
+        .matrix-2x2 .row-hdr { padding: 10px; font-weight: 600; color: var(--gold); text-align: right; }
+        .matrix-2x2 .cell { padding: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+        .matrix-2x2 .cell.danger { border-color: rgba(231,76,60,0.5); background: rgba(231,76,60,0.08); }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-background-color="#080810" class="center-content">
+                <p class="section-label">A proposal for Brand24</p>
+                <h1 style="font-size: 2.6em; margin-bottom: 20px;">Knowledge Management<br><span class="gold">in the Age of AI</span></h1>
+                <div class="divider" style="margin: 28px auto; max-width: 200px;"></div>
+                <p class="large" style="color: var(--text-dim); font-weight: 300;">
+                    Capture decisions. Keep them. Make them findable.
+                </p>
+                <p style="margin-top: 40px; color: var(--text-dim); font-size: 0.75em;">
+                    Maciej Jankowski &middot; April 2026
+                </p>
+            </section>
+
+            <!-- Slide 2: The Question -->
+            <section data-background-color="#080810" class="center-content">
+                <p class="section-label">A question</p>
+                <h2 style="font-size: 1.6em; line-height: 1.5;">
+                    How often does your team<br>
+                    <span class="gold">re-decide</span><br>
+                    something that was already decided?
+                </h2>
+                <p style="margin-top: 40px; color: var(--text-dim); font-size: 0.8em;">
+                    The decision happened. The logic was sound. The answer is in someone's Slack thread,<br>
+                    someone's head, or someone's last day.
+                </p>
+            </section>
+
+            <!-- Slide 3: The Problem in One Sentence -->
+            <section data-background-gradient="linear-gradient(160deg, #080810 0%, #12050a 100%)">
+                <p class="section-label">The problem</p>
+                <h2 style="line-height: 1.4;">
+                    Brand24 makes decisions,<br>
+                    <span style="color: var(--red);">but the decisions don't remember themselves.</span>
+                </h2>
+                <div class="story-box">
+                    <p>The same questions resurface because the answers live in someone's Slack thread, someone's head, or someone's last day. When people leave, knowledge leaves with them.</p>
+                </div>
+                <p style="margin-top: 20px; color: var(--text-dim); font-size: 0.82em;">
+                    This is not a Brand24 problem. It is a <em>company-at-scale</em> problem. Everyone has it. Almost nobody solves it cleanly.
+                </p>
+            </section>
+
+            <!-- Slide 4: Why Traditional Solutions Fail -->
+            <section>
+                <p class="section-label">Why traditional solutions fail</p>
+                <h2>Each one misses the real issue.</h2>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th class="bad">Why it doesn't stick</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Confluence / Notion</strong></td>
+                            <td>Second place to look. People default to Slack. Wiki decays within 90 days.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Document everything"</strong></td>
+                            <td>Writing docs is overhead. Nobody writes them under deadline pressure. They go stale.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Record meetings</strong></td>
+                            <td>45-minute recordings nobody rewatches. The decision is in minute 37.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI search</strong></td>
+                            <td>Searching garbage returns garbage faster. The input quality problem is upstream.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="story-box" style="margin-top: 18px;">
+                    <p>The core issue is not storage. It is <span class="gold">capture discipline</span> - making it effortless to log the decision at the moment it's made, and effortless to find it at the moment it's needed.</p>
+                </div>
+            </section>
+
+            <!-- Slide 5: The Architecture -->
+            <section class="center-content">
+                <p class="section-label">Three layers</p>
+                <h2 style="margin-bottom: 28px;">The architecture</h2>
+                <div class="ascii-art" style="font-size: 0.9em; color: var(--text); margin: 20px auto;">
+  CAPTURE  ───────▶   MEMORY   ───────▶  RETRIEVAL
+  (where decisions)   (where they      (how people
+   enter the system   live forever)    find them)
+                </div>
+                <div class="grid-3" style="margin-top: 40px;">
+                    <div class="card card-accent">
+                        <h3>Layer 1</h3>
+                        <p style="font-size: 0.8em;">The <span class="gold">Decision Card</span> inside Slack. 60-90 seconds. One template. No new tool.</p>
+                    </div>
+                    <div class="card card-blue">
+                        <h3>Layer 2</h3>
+                        <p style="font-size: 0.8em;">A <span class="blue">knowledge graph</span> that links decisions to each other, to people, to topics.</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>Layer 3</h3>
+                        <p style="font-size: 0.8em;">AI retrieval: search, contextual suggestions, onboarding digests.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Layer 1 - The Decision Card -->
+            <section>
+                <p class="section-label">Layer 1 &middot; Capture</p>
+                <h2>The Decision Card</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 14px;">
+                    Fields evolved empirically from my personal framework - each field added after a specific mistake made me wish I had that field last time.
+                </p>
+                <div class="grid-2" style="gap: 20px;">
+                    <div>
+                        <div class="kv-row"><span class="kv-key">What we decided</span><span class="kv-val">Switch billing to Paddle</span></div>
+                        <div class="kv-row"><span class="kv-key">Why (rationale)</span><span class="kv-val">EU VAT handling, 15h/mo saved</span></div>
+                        <div class="kv-row"><span class="kv-key">Alternatives</span><span class="kv-val">Stripe Tax, manual handling</span></div>
+                        <div class="kv-row"><span class="kv-key">Second choice</span><span class="kv-val">Stripe Tax if price drops</span></div>
+                        <div class="kv-row"><span class="kv-key">Who decided</span><span class="kv-val">@tomek, @ania, approved @michal</span></div>
+                        <div class="kv-row"><span class="kv-key">Confidence</span><span class="kv-val"><span class="tag tag-green">0.85</span></span></div>
+                    </div>
+                    <div>
+                        <div class="kv-row"><span class="kv-key">Impact</span><span class="kv-val"><span class="tag tag-red">high</span> every invoice</span></div>
+                        <div class="kv-row"><span class="kv-key">Reversibility</span><span class="kv-val"><span class="tag tag-gold">2-way</span> door, 4-6wk</span></div>
+                        <div class="kv-row"><span class="kv-key">Evidence</span><span class="kv-val">3 peer companies migrated</span></div>
+                        <div class="kv-row"><span class="kv-key">Risks</span><span class="kv-val">Fees scale, support unknown</span></div>
+                        <div class="kv-row"><span class="kv-key">Perspectives</span><span class="kv-val">Finance, Eng, CS</span></div>
+                        <div class="kv-row"><span class="kv-key">Review date</span><span class="kv-val">2026-10-10 (6mo)</span></div>
+                    </div>
+                </div>
+                <div class="story-box" style="margin-top: 18px; font-size: 0.8em;">
+                    <p>Slack command: <span class="mono gold">/decision</span>. Posts to <span class="mono">#decisions</span>. Writes to memory layer. 60-90 seconds. Zero new tools.</p>
+                </div>
+            </section>
+
+            <!-- Slide 7: Impact x Reversibility Matrix -->
+            <section>
+                <p class="section-label">Decision triage</p>
+                <h2>Impact &times; Reversibility</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 18px;">
+                    Bezos's 1-way / 2-way door doctrine. Most teams over-deliberate on reversible decisions and under-deliberate on irreversible ones. The card makes the distinction explicit at the moment of deciding.
+                </p>
+                <div class="matrix-2x2">
+                    <div class="hdr"></div>
+                    <div class="hdr">2-way door<br><span class="dim" style="font-weight: 400; font-size: 0.85em;">(reversible)</span></div>
+                    <div class="hdr">1-way door<br><span class="dim" style="font-weight: 400; font-size: 0.85em;">(hard to reverse)</span></div>
+
+                    <div class="row-hdr">Low impact</div>
+                    <div class="cell"><span class="dim">Decide fast, don't card it (noise)</span></div>
+                    <div class="cell">Card it, 5-min card is enough</div>
+
+                    <div class="row-hdr">High impact</div>
+                    <div class="cell">Card it, decide in a day</div>
+                    <div class="cell danger"><strong>Full analysis required.</strong><br>Red team mandatory.<br>PARDES five-reader.</div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Dual Format -->
+            <section>
+                <p class="section-label">One source of truth</p>
+                <h2>Dual format by design</h2>
+                <div class="grid-2" style="gap: 28px; margin-top: 20px;">
+                    <div class="card card-accent">
+                        <h3>Human-readable</h3>
+                        <p style="font-size: 0.82em;">Markdown. Browsable in Slack, GitHub, wiki. Humans scroll.</p>
+                        <pre class="mono" style="font-size: 0.72em; margin-top: 10px; color: var(--text-dim);">## DEC-047: Switch to Paddle
+Why: EU VAT handling
+Confidence: 0.85
+Impact: high / 2-way door</pre>
+                    </div>
+                    <div class="card card-blue">
+                        <h3>Machine-readable</h3>
+                        <p style="font-size: 0.82em;">JSONL. Queryable by AI, indexable by vector search, exportable. AI retrieves.</p>
+                        <pre class="mono" style="font-size: 0.72em; margin-top: 10px; color: var(--text-dim);">{"id":"DEC-047",
+ "decided":"Switch to Paddle",
+ "confidence":0.85,
+ "impact":"high",
+ "reversibility":"2-way"}</pre>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 24px; color: var(--text-dim); font-size: 0.85em;">
+                    Same source. Two reading modes. Neither is a second-class citizen.
+                </p>
+            </section>
+
+            <!-- Slide 9: Layer 2 - MemPalace Knowledge Graph -->
+            <section>
+                <p class="section-label">Layer 2 &middot; Memory</p>
+                <h2>Decisions become a graph</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 14px;">
+                    Text is searchable. A graph is <em>relatable</em>. Same decisions, but now they connect.
+                </p>
+                <div class="grid-2" style="gap: 24px;">
+                    <div>
+                        <table class="compare-table" style="font-size: 0.72em;">
+                            <thead>
+                                <tr><th>Node</th><th>Edges</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><span class="tag tag-gold">Decision</span></td><td>supersedes, depends_on, contradicts</td></tr>
+                                <tr><td><span class="tag tag-blue">Person</span></td><td>made_by</td></tr>
+                                <tr><td><span class="tag tag-green">Team</span></td><td>owns</td></tr>
+                                <tr><td><span class="tag tag-dim">Topic</span></td><td>topic</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.82em; margin-bottom: 6px;"><span class="gold">What a graph gives you:</span></p>
+                        <ul style="font-size: 0.78em;">
+                            <li>"Show me everything @tomek decided"</li>
+                            <li>"What does Paddle migration depend on?"</li>
+                            <li>"What did we supersede? Why?"</li>
+                            <li>Dedup at capture - "existing DEC-047 found, update?"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="story-box" style="margin-top: 18px; font-size: 0.8em;">
+                    <p>Real-world reference: <span class="mono gold">MemPalace</span> (<a href="https://github.com/MemPalace/mempalace" style="color: var(--blue);">github.com/MemPalace/mempalace</a>) - an open-source semantic graph MCP server. I run a loaded instance with <span class="gold">20,564 entries</span> across typed wings and rooms. Architecture works at real scale with real data.</p>
+                </div>
+            </section>
+
+            <!-- Slide 10: Decision Timeline View -->
+            <section>
+                <p class="section-label">Layer 2 &middot; Visualization</p>
+                <h2>The decision timeline</h2>
+                <div class="ascii-art" style="font-size: 0.62em; background: var(--bg-card); padding: 18px; border-radius: 8px; margin: 16px 0;">
+2026-Q1                         2026-Q2
+──●────────●────────●──────────●────────●──
+  │        │        │          │        │
+  │        │        │          │        └─ DEC-052: API rate limits
+  │        │        │          │           confidence: 0.9 / impact: med / 2-way
+  │        │        │          │
+  │        │        │          └─ DEC-047: Switch to Paddle [ACTIVE]
+  │        │        │             supersedes DEC-031
+  │        │        │             confidence: 0.85 / impact: high / 2-way
+  │        │        │             review: 2026-10-10
+  │        │        │
+  │        │        └─ DEC-031: Stay on Stripe [SUPERSEDED]
+  │        │
+  │        └─ DEC-028: Hire senior backend (1-way door)
+  │
+  └─ DEC-019: Kill the mobile app (1-way door, PARDES ran)
+                </div>
+                <p style="font-size: 0.78em; color: var(--text-dim);">
+                    <span class="gold">Killer filter for the CEO:</span> "high impact + 1-way door + confidence below 0.8" - the decisions most likely to hurt the company. That view alone justifies the entire system.
+                </p>
+            </section>
+
+            <!-- Slide 11: Layer 3 - AI Retrieval -->
+            <section>
+                <p class="section-label">Layer 3 &middot; Retrieval</p>
+                <h2>AI earns its keep here</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 20px;">
+                    Not as a chatbot. As a search interface that understands context.
+                </p>
+                <div class="grid-3">
+                    <div class="card card-accent">
+                        <h3>Direct search</h3>
+                        <p style="font-size: 0.78em;">"What did we decide about billing?" → Returns the card, not a Slack thread.</p>
+                        <p class="mono gold" style="font-size: 0.7em; margin-top: 10px;">3 seconds vs. 15 minutes</p>
+                    </div>
+                    <div class="card card-blue">
+                        <h3>Contextual suggestion</h3>
+                        <p style="font-size: 0.78em;">Someone opens a Slack thread about billing → system surfaces "Related: DEC-047, made 2026-04-10."</p>
+                        <p class="mono" style="font-size: 0.7em; margin-top: 10px; color: var(--blue);">Prevents re-litigation</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>Onboarding digest</h3>
+                        <p style="font-size: 0.78em;">New hire → "Here are the 12 active decisions in your domain. 3 up for review this quarter."</p>
+                        <p class="mono gold" style="font-size: 0.7em; margin-top: 10px;">Day 1 context, not month 3</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: Layer 4 - Decision Quality -->
+            <section>
+                <p class="section-label">Layer 4 &middot; Quality</p>
+                <h2>The AI doesn't just store - it <span class="gold">challenges</span></h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 14px;">
+                    Three checks run automatically when a Decision Card is filled:
+                </p>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>1. Prior decision search</h3>
+                        <p style="font-size: 0.78em;">Has this topic been decided? If yes, surface it with alternatives, confidence, review date.</p>
+                    </div>
+                    <div class="card">
+                        <h3>2. Adversary test</h3>
+                        <p style="font-size: 0.78em;">AI generates the <em>strongest</em> counter-argument to the chosen option. Not generic doubt - specific steel-manned objection.</p>
+                    </div>
+                    <div class="card">
+                        <h3>3. Bias scan</h3>
+                        <p style="font-size: 0.78em;">Flags sunk cost, groupthink, planning fallacy, bandwagon, urgency bias patterns in the card text.</p>
+                    </div>
+                </div>
+                <div class="story-box" style="margin-top: 16px; font-size: 0.8em;">
+                    <p>Example adversary test: <em>"You chose Paddle for VAT. Stripe Tax launched a flat-rate EU option in March. At your volume, that's $1,500/mo vs Paddle's 5%. Have you priced Stripe Tax at current rates, not the rates from when this was last discussed?"</em></p>
+                </div>
+            </section>
+
+            <!-- Slide 13: Tier 2 - PARDES + Human Protocols -->
+            <section>
+                <p class="section-label">High-stakes decisions only</p>
+                <h2>Tier 2: When the decision defines the company</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 16px;">
+                    For the 5-10 decisions per quarter that shape the trajectory. Pricing changes, market entry, senior hires, tech stack.
+                </p>
+                <div class="grid-2" style="gap: 20px;">
+                    <div class="card card-accent">
+                        <h3>PARDES five-reader engine</h3>
+                        <ul style="font-size: 0.75em;">
+                            <li><span class="gold">Surface</span> - what the data literally says</li>
+                            <li><span class="gold">Pattern</span> - converging signals</li>
+                            <li><span class="gold">Interpretation</span> - hidden assumptions, cui bono</li>
+                            <li><span class="gold">Adversary</span> - strongest counter</li>
+                            <li><span class="gold">Emergence</span> - what combining reveals</li>
+                        </ul>
+                    </div>
+                    <div class="card card-blue">
+                        <h3>Structured dissent (human layer)</h3>
+                        <ul style="font-size: 0.75em;">
+                            <li><span class="blue">Delegation Poker</span> - who actually decides? (7 levels, Management 3.0)</li>
+                            <li><span class="blue">Red Team</span> - one person assigned to argue against. Role rotates weekly. (US Army doctrine)</li>
+                            <li><span class="blue">Concern Round</span> - each person answers "remaining concern? or 'none'?" (Quaker, sociocracy)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 20px; color: var(--text-dim); font-size: 0.78em;">
+                    The AI catches logical flaws. Human protocols catch the <em>silence</em> - the person who saw the problem but didn't speak.
+                </p>
+            </section>
+
+            <!-- Slide 14: 90-Day Roadmap -->
+            <section>
+                <p class="section-label">Implementation</p>
+                <h2>90-day roadmap</h2>
+                <table class="compare-table" style="font-size: 0.8em;">
+                    <thead>
+                        <tr>
+                            <th style="width: 90px;">Week</th>
+                            <th>Action</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-gold">1-2</span></td>
+                            <td>Build Slack <span class="mono">/decision</span> workflow. Deploy to one team.</td>
+                            <td>Capture mechanism live. First 20-30 cards logged.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-gold">3-4</span></td>
+                            <td>Collect feedback. Adjust fields. Deploy to 2-3 teams.</td>
+                            <td>~100 cards. First "I found it in the log" moments.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-blue">5-8</span></td>
+                            <td>Connect AI retrieval. Contextual suggestions in Slack.</td>
+                            <td>Search + suggestions active. Repeat-discussion rate measurable.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-blue">9-12</span></td>
+                            <td>Build topic graph. Generate onboarding digests. First knowledge audit.</td>
+                            <td>Full system operational. Baseline retention metrics.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="story-box" style="margin-top: 18px; font-size: 0.8em;">
+                    <p><span class="gold">Recommendation:</span> Start minimal (week 1: Google Sheet + Slack bot, one team). Prove the capture habit works. Then build toward the full graph over weeks 5-12 using the data already captured. The graph is only as good as the data in it - and the data comes from the habit, not the technology.</p>
+                </div>
+            </section>
+
+            <!-- Slide 15: What This Is NOT -->
+            <section class="center-content">
+                <p class="section-label">Scope clarification</p>
+                <h2 style="margin-bottom: 30px;">What this is <span class="red">NOT</span></h2>
+                <div class="grid-3">
+                    <div class="card card-red">
+                        <h3 style="color: var(--red);">Not a wiki project</h3>
+                        <p style="font-size: 0.78em;">Wikis are where knowledge goes to die, maintained by the one person who cares until they leave.</p>
+                    </div>
+                    <div class="card card-red">
+                        <h3 style="color: var(--red);">Not an AI chatbot</h3>
+                        <p style="font-size: 0.78em;">Chatbots answer questions about knowledge that's already been captured. This system captures the knowledge in the first place.</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>This IS decision infrastructure</h3>
+                        <p style="font-size: 0.78em;">It makes decisions visible, searchable, persistent - regardless of who made them or whether they still work here.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 32px; font-size: 0.9em;">
+                    The AI is the <span class="gold">retrieval layer</span>, not the capture layer. Humans make decisions. The system makes them findable.
+                </p>
+            </section>
+
+            <!-- Slide 16: Productization Opportunity -->
+            <section>
+                <p class="section-label">Beyond internal use</p>
+                <h2>The adjacent product Brand24 could <span class="gold">sell</span></h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 14px;">
+                    Brand24 already sells signal detection. This toolkit captures the <em>internal response</em> to those signals - closing the loop from signal to action to memory.
+                </p>
+                <div class="grid-2" style="gap: 20px;">
+                    <div class="card card-blue">
+                        <h3>Why Brand24 specifically</h3>
+                        <ul style="font-size: 0.76em;">
+                            <li>Existing customer base (companies that act on intelligence)</li>
+                            <li>Existing AI infrastructure (NLP, sentiment, signal detection)</li>
+                            <li>Internal deployment = proof-of-concept for external product</li>
+                            <li>Natural pricing extension: listening + decision intelligence</li>
+                        </ul>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>The moat</h3>
+                        <p style="font-size: 0.78em;">Every tool helps companies <em>find</em> past decisions (Notion, Guru, Confluence). None help companies <em>make better decisions at the moment of deciding</em>. The adversary test, bias scan, PARDES engine, structured dissent - that's the layer nobody has built.</p>
+                        <p class="mono gold" style="font-size: 0.72em; margin-top: 10px;">The product is the challenge layer, not the archive.</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 18px; color: var(--text-dim); font-size: 0.82em;">
+                    Turns this project from a cost center into product R&amp;D.
+                </p>
+            </section>
+
+            <!-- Slide 17: About the Method -->
+            <section>
+                <p class="section-label">About the methodology</p>
+                <h2>Where this comes from</h2>
+                <p style="font-size: 0.82em; color: var(--text-dim); margin-bottom: 16px;">
+                    I've been iterating on AI-assisted decision frameworks for my own work since summer 2025. Four major versions so far. The pattern in this proposal is what survived across all of them.
+                </p>
+                <div class="ascii-art" style="text-align: center; font-size: 0.75em; background: var(--bg-card); padding: 16px; border-radius: 8px; margin: 14px 0;">
+<span style="color: #a0a0a0;">summer 2025</span>  →  <span style="color: #f5c518;">AADS</span> (v1→v6)  →  <span style="color: #f5c518;">8SENS</span>  →  <span style="color: #f5c518;">9SENS</span>  →  <span style="color: #f5c518;">nSENS</span>  →  <span style="color: #f5c518;">RAZEM</span>
+<span style="color: #888; font-size: 0.85em;">concept         Oct 2025     Oct         Nov        current      current</span>
+                </div>
+                <div class="grid-3" style="margin-top: 18px;">
+                    <div class="card">
+                        <h3>Numbers I can show</h3>
+                        <p style="font-size: 0.76em;">
+                            <span class="gold">300+</span> decisions logged across projects<br>
+                            <span class="gold">137</span> in the largest single project log<br>
+                            <span class="gold">20,564</span> MemPalace entries
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Supporting personas</h3>
+                        <p style="font-size: 0.76em;">
+                            <span class="blue">Zbigniew</span> - cold adversarial analysis<br>
+                            <span class="blue">Bozenka</span> - fact-checking<br>
+                            <span class="blue">Konrad</span> - buyer recon<br>
+                            <span class="dim">+20 others</span>
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>External sources integrated</h3>
+                        <p style="font-size: 0.76em;">
+                            Management 3.0, US Army Red Team doctrine, Quaker decision-making, sociocracy, PARDES exegesis, special ops after-action review.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 18: Close -->
+            <section data-background-color="#080810" class="center-content">
+                <p class="section-label" style="margin-bottom: 20px;">The proposal in one sentence</p>
+                <h2 style="font-size: 1.4em; line-height: 1.5; margin-bottom: 30px;">
+                    Every decision gets a card.<br>
+                    <span class="gold">60 seconds. No exceptions.</span><br>
+                    The system makes it easier than the alternative.
+                </h2>
+                <div class="divider" style="max-width: 200px; margin: 28px auto;"></div>
+                <p style="color: var(--text-dim); font-size: 0.82em; line-height: 1.6;">
+                    The alternative is: someone asks the same question in 3 months,<br>
+                    nobody remembers, the team re-discusses for 45 minutes,<br>
+                    and reaches the same conclusion.
+                </p>
+                <p style="margin-top: 28px; color: var(--text-dim); font-size: 0.75em;">
+                    The card costs 60 seconds. The re-discussion costs 45 min &times; 4 people.<br>
+                    The math does the enforcement.
+                </p>
+            </section>
+
+            <!-- Slide 19: Q&A -->
+            <section data-background-gradient="linear-gradient(135deg, #1a1400 0%, #080810 100%)" class="center-content">
+                <h1 style="color: var(--gold); font-size: 3em;">Questions?</h1>
+                <p style="margin-top: 32px; color: var(--text-dim); font-size: 0.85em;">
+                    Maciej Jankowski<br>
+                    <span class="mono" style="font-size: 0.85em;">maciej.artur.jankowski@gmail.com</span>
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: true,
+            slideNumber: 'c/t',
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>
